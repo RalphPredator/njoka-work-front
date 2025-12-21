@@ -19,6 +19,7 @@ dist-ssr/
 node_modules/.vite/
 # Logs de Tailwind
 .cache/
+.eslintcache
 
 # --- ENVIRONMENT VARIABLES ---
 # TRÈS IMPORTANT : On ne commit jamais les secrets
