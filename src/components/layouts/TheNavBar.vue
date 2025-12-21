@@ -24,11 +24,12 @@
       </div>
 
       <div class="flex items-center gap-4">
-        <button
+        <router-link
+          :to="{ name: 'login' }"
           class="hidden sm:block text-sm font-bold text-slate-700 hover:text-rose-600 transition-colors"
         >
           Connexion
-        </button>
+        </router-link>
         <button
           class="bg-rose-600 text-white px-6 py-2.5 rounded-xl font-bold text-sm hover:bg-rose-700 hover:shadow-lg hover:shadow-rose-200 transition-all active:scale-95"
         >
