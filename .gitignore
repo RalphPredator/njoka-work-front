@@ -1,0 +1,62 @@
+# --- DEPENDENCIES ---
+node_modules/
+.pnpm-store/
+# pnpm génère parfois un dossier de logs de setup
+pnpm-debug.log*
+
+# --- ADONISJS (Backend) ---
+build/
+tmp/
+.adonisjs/
+ace-http-server.json
+# Fichiers de cache de scan des commandes
+.ace-commands.json
+
+# --- VUE 3 / VITE (Frontend) ---
+dist/
+dist-ssr/
+# Fichiers de cache de Vite (accélère le build)
+node_modules/.vite/
+# Logs de Tailwind
+.cache/
+
+# --- ENVIRONMENT VARIABLES ---
+# TRÈS IMPORTANT : On ne commit jamais les secrets
+.env
+.env.local
+.env.*.local
+# On autorise uniquement le fichier d'exemple
+!.env.example
+
+# --- TESTING (Cypress) ---
+cypress/screenshots/
+cypress/videos/
+cypress/downloads/
+# Rapports de couverture de code
+coverage/
+.nyc_output/
+
+# --- MOCKS (Mockoon) ---
+# Fichiers de logs ou exports temporaires
+mockoon-data.json
+.mockoon/
+
+# --- LOGS & SYSTEM ---
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+Thumbs.db
+*.bak
+*.tmp
+
+# --- IDE / EDITORS ---
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.sw?
