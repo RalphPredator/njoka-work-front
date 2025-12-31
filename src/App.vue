@@ -2,7 +2,7 @@
 import { RouterView } from 'vue-router'
 import TheNavBar from '@/components/layouts/TheNavBar.vue'
 import TheFooter from '@/components/layouts/TheFooter.vue'
-import TheToast from '@/components/TheToast.vue';
+import TheToast from '@/components/TheToast.vue'
 </script>
 
 <template>

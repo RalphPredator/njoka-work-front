@@ -26,10 +26,10 @@ export const useAuthStore = defineStore('auth', {
       this.user = null
       localStorage.removeItem('auth_token')
     },
-    
+
     // Mettre à jour l'utilisateur seul (utile pour le refresh)
     setUser(user) {
       this.user = user
-    }
-  }
+    },
+  },
 })

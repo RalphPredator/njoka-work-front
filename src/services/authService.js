@@ -3,16 +3,15 @@ import { useAuthStore } from '@/stores/auth'
 import { useNotificationStore } from '@/stores/notification'
 
 export const authService = {
-
   async login(credentials) {
     const authStore = useAuthStore()
     const notify = useNotificationStore()
-    
+
     try {
       // 1. Appel login pour obtenir le token
       const loginRes = await authApi.login(credentials)
       const { token, user: initialUser } = loginRes.data.data
-      
+
       // 2. On stocke le token immédiatement
       // (L'intercepteur Axios le récupérera pour l'appel suivant)
       authStore.setAuth(token.token, initialUser)
@@ -21,9 +20,9 @@ export const authService = {
       // Utile si le retour du login est partiel
       const meRes = await authApi.getMe()
       authStore.setUser(meRes.data.data)
-      
+
       notify.add('Connexion réussie !', 'success')
-      
+
       return { success: true }
     } catch (error) {
       const msg = error.response?.data?.message || 'Identifiants invalides'
@@ -55,7 +54,7 @@ export const authService = {
 
   async initializeAuth() {
     const authStore = useAuthStore()
-    
+
     // Si on a un token mais pas d'utilisateur, on appelle /me
     if (authStore.token && !authStore.user) {
       try {
@@ -72,7 +71,7 @@ export const authService = {
     return {
       success: false,
       message: apiError?.message || 'Erreur de connexion',
-      errors: apiError?.errors || null
+      errors: apiError?.errors || null,
     }
-  }
+  },
 }

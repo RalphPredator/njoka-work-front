@@ -1,4 +1,5 @@
 <script setup>
+import router from '@/router'
 import { authService } from '@/services/authService'
 import { ref } from 'vue'
 
@@ -6,7 +7,7 @@ const form = ref({
   full_name: '',
   username: '',
   email: '',
-  password: ''
+  password: '',
 })
 
 const handleRegister = async () => {
